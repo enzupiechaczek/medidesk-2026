@@ -1,9 +1,7 @@
-
 import csv
 import random
 
 random.seed(42)
-
 T = {
     "appointment": [
         "I would like to book an appointment for {d}",
