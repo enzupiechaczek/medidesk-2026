@@ -32,3 +32,64 @@ message,category
 "Wich entrance should visitors use to enter the clinic?",general
 "Got any parking for patients nearby?",general
 "Are you open on Saturday morning?",general
+"can i move my wednsday checkup to friday morning",appointment
+"confirm my 2pm slot pls",appointment
+"need to cancel baby vaccine apointment tomorrow",appointment
+"how many times a day i take the amoxicilin?",prescription
+"refill iron tablest pls",prescription
+"is my prescrption ready at pharmacy",prescription
+"blood test rslts ready?",lab_results
+"what does hemoglobin 10.5 mean on my lab repot",lab_results
+"where do i get a copy of my xray result",lab_results
+"how much is consultaton fee",billing
+"paid cash ysterday still no reciept",billing
+"can i get a refnd for double paymnt",billing
+"my head hurts so bad today",symptoms
+"baby got fever and coughng all night",symptoms
+"feeling dizzy and nauseous since mornng",symptoms
+"what time u open on saterday?",general
+"Do you offer walk-in consultations without booking?",general
+"Can I book two appointments for different family members?",appointment
+"Is it possible to book a telephone consultation?",appointment
+"Can I schedule a routine health check next month?",appointment
+"Do you have any appointments available with a dermatologist?",appointment
+"Does my medication need to be stored in the refrigerator?",prescription
+"Are generic alternatives available for my prescribed medicine?",prescription
+"Can I collect medication on behalf of a family member?",prescription
+"What should I do if my medication packaging is damaged?",prescription
+"Is my prescribed medicine available in liquid form?",prescription
+"Can I download my ultrasound report from the portal?",lab_results
+"How can I get a copy of my ECG results?",lab_results
+"Will I receive a notification when my results are ready?",lab_results
+"Can another doctor access my previous test reports?",lab_results
+"Why does my laboratory report contain an unreadable section?",lab_results
+"Is there a separate fee for obtaining a medical certificate?",billing
+"Can I request a refund for a cancelled service?",billing
+"Does the clinic accept direct payments from insurance companies?",billing
+"Why is the amount on my invoice different from the quoted price?",billing
+"Can I receive my invoice by email?",billing
+"I have noticed a rash appearing on my arms.",symptoms
+"My joints feel stiff when I wake up.",symptoms
+"I have been experiencing frequent nosebleeds.",symptoms
+"My eyes have become unusually sensitive to light.",symptoms
+"I have a burning sensation when urinating.",symptoms
+"Do you have a website where patients can access their records?",general
+"Are interpretation services available for international patients?",general
+"How can I register as a new patient online?",general
+"Can I request a copy of my medical records?",general
+"Does the clinic have a lost and found department?",general
+"is dr ahmed available next tuesday afternoon?",appointment
+"i want to book a dental cleaning for my son",appointment
+"sorry i will be 10 mins late for my appointment",appointment
+"should i take this antibiotic before or after food?",prescription
+"the doctor forgot to send my asthma inhaler prescription",prescription
+"can i switch to a generic brand for my painkillers?",prescription
+"the pdf for my ultrasound scan is not opening",lab_results
+"do i need to fast before my thyroid blood test?",general
+"can you email my urine test results to my doctor?",lab_results
+"why was i charged twice for the blood work?",billing
+"can i pay the clinic bill by credit card?",billing
+"how much does a full body checkup package cost?",billing
+"i noticed a red rash on my arm after taking the meds",symptoms
+"i have been feeling dizzy and tired for three days",symptoms
+"where is the parking entrance for the main building?",general
