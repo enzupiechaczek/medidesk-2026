@@ -40,8 +40,7 @@ T = {
         "My child has a {s} and I am worried",
         "I have been feeling a {s} since yesterday",
         "The {s} is getting worse, what should I do?",
-        "I have a {s} and I also feel very tired",
-        "Is a {s} normal after my medication?"
+        "I have a {s} and I also feel very tired"
     ],
     "general": [
         "What are your opening hours?",
