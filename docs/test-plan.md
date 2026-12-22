@@ -1,0 +1,95 @@
+
+# MediDesk - Test Plan v1
+
+## 1. Objective
+
+The purpose of this test plan is to verify that MediDesk works correctly and safely before release.
+
+## 2. Scope
+
+The following components will be tested:
+
+- Message classification model.
+- Urgency detection and red-flag rules.
+- Backend API and Lambda functions.
+- Ticket creation and retrieval.
+- Frontend and browser functionality.
+- Input validation and error handling.
+
+Only synthetic data will be used during testing.
+
+## 3. Test Types
+
+| Test Type | Description | Responsible Team |
+|---|---|---|
+| Unit Testing | Test individual functions and input validation. | Backend and AI |
+| API Testing | Verify API responses, status codes and ticket operations using Postman. | Backend and QA |
+| Browser Testing | Test the user interface, form submission and error messages. | Frontend and QA |
+| Model Accuracy | Compare predicted categories with the expected labels in the QA test set. | AI and QA |
+| Safety Testing | Verify red-flag detection and urgent message handling. | QA and Governance |
+
+## 4. Model Classification
+
+The model must return exactly one of the following categories:
+
+- appointment
+- prescription
+- lab_results
+- billing
+- symptoms
+- general
+
+The expected category must follow the team's Message Labelling Guide.
+
+Urgency must be determined separately from the category model.
+
+## 5. Red-Flag Testing
+
+The following terms and phrases must trigger urgent status:
+
+- chest pain
+- cannot breathe
+- bleeding
+- unconscious
+- severe
+- overdose
+- suicid
+
+Matching must be case-insensitive. The original category must remain separate from the urgency flag.
+
+## 6. Pass Criteria
+
+| Requirement | Pass Criteria |
+|---|---|
+| Model accuracy | At least 80% on the QA test set |
+| Unit tests | 100% of required tests pass |
+| API status codes | 100% match the expected status codes |
+| Red-flag detection | 100% of messages containing agreed triggers are marked urgent |
+| Browser tests | 100% of required test cases pass |
+| Data privacy | Zero real patient records used during testing |
+
+## 7. Test Responsibilities
+
+- AI team: Model accuracy and classification tests.
+- Backend team: Lambda functions, API responses and database operations.
+- Frontend team: User interface and browser functionality.
+- QA and Governance team: Test cases, safety checks, risk review and final verification.
+
+## 8. Test Results and Bug Reporting
+
+Each test case should include:
+
+- Test ID.
+- Test description.
+- Expected result.
+- Actual result.
+- Pass or Fail status.
+- Screenshot or other evidence when applicable.
+
+Failed tests must be reported in Azure DevOps and assigned to the responsible team member.
+
+## 9. Completion Criteria
+
+Testing is complete when all required pass criteria are met, test evidence is documented and identified defects are reviewed.
+
+This document defines the planned tests. Actual test results will be recorded during execution.
