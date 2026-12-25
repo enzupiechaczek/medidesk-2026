@@ -1,0 +1,146 @@
+message,category
+Are my allergy test results ready?,lab_results
+Are my blood test results ready?,lab_results
+Are my cholesterol test results ready?,lab_results
+Are my urine test results ready?,lab_results
+Are my x-ray results ready?,lab_results
+Can I get a copy of my medical records form?,general
+Can I reschedule my appointment to Monday?,appointment
+Can I reschedule my appointment to next week?,appointment
+Can I reschedule my appointment to the 15th?,appointment
+Can I reschedule my appointment to tomorrow afternoon?,appointment
+Can I update my phone number on file?,general
+Can you renew my allergy please?,prescription
+Can you renew my asthma please?,prescription
+Can you renew my blood pressure please?,prescription
+Can you renew my cholesterol please?,prescription
+Can you renew my contraceptive please?,prescription
+Can you renew my thyroid please?,prescription
+Can you resubmit my claim to my medical aid?,billing
+Can you send me my allergy test results?,lab_results
+Can you send me my cholesterol test results?,lab_results
+Can you send me my scan results?,lab_results
+Can you send me my urine test results?,lab_results
+Can you send me my x-ray results?,lab_results
+Do you accept walk-in patients?,general
+Do you have a website where I can see the doctors?,general
+Do you have a wheelchair accessible entrance?,general
+Do you have any availability Friday at 10:00 for a consultation?,appointment
+Do you have any availability Monday for a consultation?,appointment
+Do you have any availability Tuesday morning for a consultation?,appointment
+Do you have any availability next week for a consultation?,appointment
+Do you have parking available?,general
+Do you offer telephone consultations?,general
+How do I register as a new patient?,general
+How early should I arrive for my visit?,general
+I did a allergy test last week and have not heard back,lab_results
+I did a blood test last week and have not heard back,lab_results
+I did a scan last week and have not heard back,lab_results
+I did a urine test last week and have not heard back,lab_results
+I have a back pain and I also feel very tired,symptoms
+I have a cough and I also feel very tired,symptoms
+I have a fever and I also feel very tired,symptoms
+I have a rash and I also feel very tired,symptoms
+I have a stomach ache and I also feel very tired,symptoms
+I have been feeling a back pain since yesterday,symptoms
+I have been feeling a cough since yesterday,symptoms
+I have been feeling a fever since yesterday,symptoms
+I have been feeling a headache since yesterday,symptoms
+I have been feeling a rash since yesterday,symptoms
+I have been feeling a stomach ache since yesterday,symptoms
+I have had a back pain for two days,symptoms
+I have had a cough for three days,symptoms
+I have had a dizzy spell for three days,symptoms
+I have had a fever for five days,symptoms
+I have had a headache for seven days,symptoms
+I have had a sore throat for two days,symptoms
+I have had a stomach ache for five days,symptoms
+"I lost my allergy script, can I get another one?",prescription
+"I lost my asthma script, can I get another one?",prescription
+"I lost my blood pressure script, can I get another one?",prescription
+"I lost my contraceptive script, can I get another one?",prescription
+I need a refill on my blood pressure prescription,prescription
+I need a refill on my cholesterol prescription,prescription
+I need a refill on my contraceptive prescription,prescription
+I need to move my check-up to Monday,appointment
+I need to move my check-up to Tuesday morning,appointment
+I need to move my check-up to next week,appointment
+I need to move my check-up to the 15th,appointment
+I need to move my check-up to tomorrow afternoon,appointment
+I received an invoice for R1200 that I do not understand,billing
+I received an invoice for R1780 that I do not understand,billing
+I received an invoice for R450 that I do not understand,billing
+I received an invoice for R850 that I do not understand,billing
+I received an invoice for R95 that I do not understand,billing
+I want to pay my outstanding bill of R1780,billing
+I want to pay my outstanding bill of R2300,billing
+I want to pay my outstanding bill of R450,billing
+I want to pay my outstanding bill of R850,billing
+I would like to book an appointment for Friday at 10:00,appointment
+I would like to book an appointment for Monday,appointment
+I would like to book an appointment for Tuesday morning,appointment
+I would like to book an appointment for next week,appointment
+I would like to book an appointment for the 15th,appointment
+I would like to book an appointment for tomorrow afternoon,appointment
+I would like to discuss my allergy test results with the doctor,lab_results
+I would like to discuss my cholesterol test results with the doctor,lab_results
+I would like to discuss my scan results with the doctor,lab_results
+I would like to discuss my urine test results with the doctor,lab_results
+I would like to discuss my x-ray results with the doctor,lab_results
+Is my repeat prescription for allergy ready?,prescription
+Is my repeat prescription for asthma ready?,prescription
+Is my repeat prescription for cholesterol ready?,prescription
+Is my repeat prescription for contraceptive ready?,prescription
+Is the practice open on public holidays?,general
+Is there a free slot with the doctor on Friday at 10:00?,appointment
+Is there a free slot with the doctor on Monday?,appointment
+Is there a free slot with the doctor on next week?,appointment
+Is there a free slot with the doctor on the 15th?,appointment
+Is there a free slot with the doctor on tomorrow afternoon?,appointment
+Is there a pharmacy near the practice?,general
+My asthma tablets are almost finished and I need a new script,prescription
+My blood pressure tablets are almost finished and I need a new script,prescription
+My child has a back pain and I am worried,symptoms
+My child has a cough and I am worried,symptoms
+My child has a dizzy spell and I am worried,symptoms
+My child has a fever and I am worried,symptoms
+My child has a rash and I am worried,symptoms
+My child has a stomach ache and I am worried,symptoms
+My cholesterol tablets are almost finished and I need a new script,prescription
+My contraceptive tablets are almost finished and I need a new script,prescription
+"My medical aid claim was rejected, can you help?",billing
+My thyroid tablets are almost finished and I need a new script,prescription
+Please cancel my appointment on Monday,appointment
+Please cancel my appointment on next week,appointment
+Please cancel my appointment on the 15th,appointment
+Please cancel my appointment on tomorrow afternoon,appointment
+Please email my blood test report,lab_results
+Please email my cholesterol test report,lab_results
+Please email my scan report,lab_results
+Please email my urine test report,lab_results
+Please email my x-ray report,lab_results
+Please send me a statement of my account,billing
+Please send my asthma prescription to the pharmacy,prescription
+Please send my blood pressure prescription to the pharmacy,prescription
+Please send my contraceptive prescription to the pharmacy,prescription
+Please send my thyroid prescription to the pharmacy,prescription
+"The back pain is getting worse, what should I do?",symptoms
+"The cough is getting worse, what should I do?",symptoms
+"The headache is getting worse, what should I do?",symptoms
+"The rash is getting worse, what should I do?",symptoms
+"The sore throat is getting worse, what should I do?",symptoms
+"The stomach ache is getting worse, what should I do?",symptoms
+What are your opening hours?,general
+What did my allergy test show?,lab_results
+What did my blood test show?,lab_results
+What did my cholesterol test show?,lab_results
+What did my x-ray show?,lab_results
+What documents must I bring to my first visit?,general
+Where is the practice located?,general
+Which doctors work at your practice?,general
+Which payment methods do you accept?,general
+Why was I charged R1200 for my visit?,billing
+Why was I charged R1780 for my visit?,billing
+Why was I charged R2300 for my visit?,billing
+Why was I charged R850 for my visit?,billing
+Why was I charged R95 for my visit?,billing
