@@ -1,0 +1,37 @@
+message,category
+"Could someone fit me in before my afternoon shift?",appointment
+"The tablets have run out; can the clinic authorise another supply?",prescription
+"Nothing has appeared in the portal since my sample was processed.",lab_results
+"My receipt includes a fee for a service I never received.",billing
+"I keep waking up with a tingling feeling in both hands.",symptoms
+"Which entrance should I use when arriving by bus?",general
+"Need to chnge my booking pls.",appointment
+"Repeat meds pls.",prescription
+"Any update on the swab report?",lab_results
+"double payment help",billing
+"My ankle has become swollen since I twisted it.",symptoms
+"Is an interpreter available at reception?",general
+"The follow-up time clashes with work. Could I choose another slot?",appointment
+"The pharmacy needs a fresh electronic order from the prescriber.",prescription
+"Could the clinic explain the flagged value in the report I received?",lab_results
+"Can the consultation fee be paid in instalments?",billing
+"I have a rash that keeps spreading across my arm.",symptoms
+"Can a family member come into the waiting area with me?",general
+"Can I arrange a visit to talk about my recent migraines?",appointment
+"My cough has settled but I still need the repeat inhaler authorised.",prescription
+"I had a scan and need to know whether the written report has arrived.",lab_results
+"The visit went well but I need a corrected invoice for reimbursement.",billing
+"chest pain and feeling faint",symptoms
+"How do I change the language in the patient portal?",general
+"Is there a cancellation list for earlier visits?",appointment
+"The chemist says the authorisation for my usual medicine is missing.",prescription
+"bloodwork report still pending?",lab_results
+"Why does my balance still show unpaid after I paid online?",billing
+"been wheezing alot lately",symptoms
+"lost the link to your online forms",general
+"Please move the review visit to a different week.",appointment
+"Can you reissue the medicine order sent to the wrong pharmacy?",prescription
+"I received a bill but my main question is whether the biopsy report is back.",lab_results
+"Need an itemised receipt for the appointment yesterday.",billing
+"My throat feels tight and I cannot breathe.",symptoms
+"Do you provide a quiet waiting space for visitors?",general
