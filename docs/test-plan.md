@@ -72,7 +72,7 @@ Matching must be case-insensitive. The original category must remain separate fr
 | Red-flag detection | 100% of messages containing agreed triggers are marked urgent |
 | Browser tests | 100% of required test cases pass |
 | Data privacy | Zero real patient records used during testing |
-The QA test set must remain hidden from the AI team until D3-T3. The 80% model accuracy score must be measured using messages the model has never seen before.
+| The QA test set must remain hidden from the AI team until D3-T3. The 80% model accuracy score must be measured using messages the model has never seen before. |
 ## 7. Test Responsibilities
 
 - AI team: Model accuracy and classification tests.
