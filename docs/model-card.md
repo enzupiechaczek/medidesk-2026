@@ -1,6 +1,5 @@
 ## intended use
-MediDesk is a staff and internal-operator triage assistant that sorts and triages incoming patient messages to support clinic workflows. It is strictly for staff/internal operators and is not for diagnosis, triage, or real patient care. Outputs may be inaccurate or incomplete and require human review before acting.
-
+MediDesk is a staff and internal-operator triage assistant that sorts and triages incoming patient messages to support clinic workflows. It predicts one of six categories, and a fixed rule sets the urgent priority. It is strictly for staff/internal operators and is not for diagnosis or real patient care. Outputs may be inaccurate or incomplete and require human review before acting.
 ## training data
 - Synthetic dataset containing 240 rows (239 rows after removing duplicates).
 - Covers 6 categories (`appointment`, `billing`, `general`, `lab_results`, `prescription`, `symptoms`).
