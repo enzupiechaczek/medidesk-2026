@@ -1,0 +1,34 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Deploy Lambdas
+        run: |
+          for fn in getTickets createTicket updateTicket; do
+            (cd backend/$fn && zip -r ../../$fn.zip . -x "README.md")
+            aws lambda update-function-code \
+              --function-name medidesk-$fn \
+              --zip-file fileb://$fn.zip
+            aws lambda wait function-updated --function-name medidesk-$fn
+          done
+
+      - name: Deploy frontend
+        run: aws s3 sync frontend/ s3://${{ vars.S3_BUCKET }}/ --exclude "README.md"
