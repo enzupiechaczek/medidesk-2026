@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MediDesk</title>
+  <style>
+    body {
+      font-family: Segoe UI, Arial, sans-serif;
+      max-width: 780px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #f4f7fa;
+      color: #1b2733
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      font-size: 15px;
+      box-sizing: border-box
+    }
+
+    button {
+      background: #0b6bcb;
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 6px 6px 0 0
+    }
+
+    button.alt {
+      background: #5b6b7a
+    }
+
+    .t {
+      background: #fff;
+      border-left: 6px solid #2e9e5b;
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px #0002
+    }
+
+    .t.urgent {
+      border-color: #d62839;
+      background: #fff3f4
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: #e1e8ef;
+      margin-right: 6px
+    }
+
+    .tag.u {
+      background: #d62839;
+      color: #fff
+    }
+
+    .tag.r {
+      background: #f4a300;
+      color: #000
+    }
+
+    #err {
+      color: #d62839
+    }
+  </style>
+</head>
+
+<body>
+  <h1>MediDesk</h1>
+  <p>AI-assisted patient message triage. Demo with synthetic data only. Not medical advice.</p>
+  <textarea id="msg" maxlength="500" placeholder="Type a made-up patient message..."></textarea>
+  <div><button onclick="send()">Submit message</button><button class="alt" onclick="load()">Refresh</button></div>
+  <p id="err"></p>
+  <h2>Tickets (urgent first)</h2>
+  <div id="list"></div>
+  <script>
+    const API = "https://7r0rx0yn39.execute-api.us-east-1.amazonaws.com/FistStage"; // no slash at the end
+    const JSONH = { "Content-Type": "application/json" };
+
+    function tag(text, cls) {
+      const s = document.createElement("span");
+      s.className = "tag" + (cls ? " " + cls : "");
+      s.textContent = text;
+      return s;
+    }
+
+    function btn(label, onclick) {
+      const b = document.createElement("button");
+      b.className = "alt"; b.textContent = label; b.onclick = onclick;
+      return b;
+    }
+
+    async function send() {
+      const m = document.getElementById("msg").value.trim();
+      const e = document.getElementById("err");
+      e.textContent = "";
+      if (!m) { e.textContent = "Please type a message."; return; }
+      try {
+        const r = await fetch(API + "/tickets", { method: "POST", headers: JSONH, body: JSON.stringify({ message: m }) });
+        if (!r.ok) { e.textContent = (await r.json()).error || "Request failed"; return; }
+        document.getElementById("msg").value = "";
+        load();
+      } catch (x) { e.textContent = "Could not reach the API."; }
+    }
+
+    async function setStatus(id, status) {
+      await fetch(API + "/tickets/" + encodeURIComponent(id), { method: "PATCH", headers: JSONH, body: JSON.stringify({ status: status }) });
+      load();
+    }
+
+    async function load() {
+      const box = document.getElementById("list");
+      try {
+        const items = await (await fetch(API + "/tickets")).json();
+        // urgent first; the sort is stable, so each group keeps the API's newest-first order
+        items.sort((a, b) => (b.priority === "urgent") - (a.priority === "urgent"));
+        box.replaceChildren();
+        items.forEach(t => {
+          const d = document.createElement("div");
+          d.className = "t" + (t.priority === "urgent" ? " urgent" : "");
+          const row = document.createElement("div");
+          row.append(tag((t.priority || "normal").toUpperCase(), t.priority === "urgent" ? "u" : ""));
+          row.append(tag(t.category || "unknown"));
+          if (t.confidence) row.append(tag(Math.round(parseFloat(t.confidence) * 100) + "% sure"));
+          if (t.needsReview === true) row.append(tag("NEEDS HUMAN REVIEW", "r"));
+          row.append(tag("status: " + (t.status || "open")));
+          const p = document.createElement("div");
+          p.textContent = t.message;
+          d.append(row, p);
+          d.append(btn("In progress", () => setStatus(t.ticketId, "in_progress")));
+          d.append(btn("Resolved", () => setStatus(t.ticketId, "resolved")));
+          box.append(d);
+        });
+        if (!items.length) box.textContent = "No tickets yet.";
+      } catch (x) { box.textContent = "Could not load tickets."; }
+    }
+
+    load();
+  </script>
+</body>
+
+</html>
