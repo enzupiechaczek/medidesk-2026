@@ -124,6 +124,8 @@
       const box = document.getElementById("list");
       try {
         const items = await (await fetch(API + "/tickets")).json();
+        // urgent first; the sort is stable, so each group keeps the API's newest-first order
+        items.sort((a, b) => (b.priority === "urgent") - (a.priority === "urgent"));
         box.replaceChildren();
         items.forEach(t => {
           const d = document.createElement("div");
