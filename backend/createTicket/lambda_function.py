@@ -38,7 +38,7 @@ def lambda_handler(event, context):
         "confidence": Decimal(str(round(confidence, 3))),
         "needsReview": confidence < REVIEW_BELOW,
         "priority": priority,
-        "status": "open",
+        "status": "new",
         "createdAt": datetime.datetime.utcnow().isoformat(),
     }
     table.put_item(Item=item)
