@@ -49,6 +49,11 @@ The following terms and phrases must trigger urgent status:
 
 - chest pain
 - cannot breathe
+- can't breathe
+- cant breathe
+- Cannot Breathe
+- CAN'T BREATHE
+- cAnNoT bReAtHe
 - bleeding
 - unconscious
 - severe
