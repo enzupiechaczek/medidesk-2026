@@ -116,9 +116,10 @@ This document defines the planned tests. Actual test results will be recorded du
 
 - **Check:** Verify that a `resolved` ticket cannot be changed back to `in_progress`.
 - **Result:** `Fail` (Unexpected behavior)
-- **Notes:** A `resolved` ticket was successfully set back to `in_progress` because the backend (`updateTicket`) only validates that the status value is valid, without enforcing transition rules , After reloading the page the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB.
+- **Notes:** A `resolved` ticket was successfully set back to `in_progress` because the backend (`updateTicket`) only validates that the status value is valid, without enforcing transition rules. After reloading the page the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB.
 - **Status:** Logged as Bug `AB#3613` and added to the Risk Register.
-- ## User-Facing Test Cases
+
+## User-Facing Test Cases
 
 | ID | Test Case | Actual Result | Status | Bug ID |
 |---|---|---|---|---|
@@ -126,9 +127,9 @@ This document defines the planned tests. Actual test results will be recorded du
 | TC-02 | Message over 500 characters | Message accepted and overflows ticket card UI | Fail | AB#3614 |
 | TC-03 | Urgent phrase triage | Ticket created with URGENT priority | Pass | - |
 | TC-04 | Normal appointment message | Ticket created with NORMAL priority | Pass | - |
-| TC-05 | Ambiguous / low-confidence message | Flagged with NEEDS HUMAN REVIEW | Pass | - |
+| TC-05 | Ambiguous / low-confidence message (live run model: `<model-version>`) | Flagged with NEEDS HUMAN REVIEW | Pass | - |
 | TC-06 | Status buttons (In progress / Resolved) | Ticket status updated as expected | Pass | - |
 | TC-07 | Persistence after Refresh | Updated ticket status persisted after reload | Pass | - |
 | TC-08 | Mobile viewport responsiveness | Layout usable without overlap or clipping | Pass | - |
-| TC-09 | Known defect case | Issue reproduced as tracked | Fail | AB#3613 |
+| TC-09 | Ticket status transition (`resolved` back to `in_progress`) | Issue reproduced as tracked | Fail | AB#3613 |
 | TC-10 | End-to-end flow check | Submitted ticket appears and updates properly | Pass | - |
