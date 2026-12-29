@@ -119,6 +119,11 @@ This document defines the planned tests. Actual test results will be recorded du
 - **Notes:** A `resolved` ticket was successfully set back to `in_progress` because the backend (`updateTicket`) only validates that the status value is valid, without enforcing transition rules. After reloading the page the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB.
 - **Status:** Logged as Bug `AB#3613` and added to the Risk Register.
 
+- **Check:** Verify that messages over 500 characters do not overflow the ticket card UI.
+- **Result:** `Fail` (Unexpected behavior)
+- **Notes:** Submitting a message over 500 characters was accepted and overflowed the ticket card layout in the live UI.
+- **Status:** Logged as Bug `AB#3614` and added to the Risk Register.
+
 ## User-Facing Test Cases
 
 | ID | Test Case | Actual Result | Status | Bug ID |
@@ -127,7 +132,7 @@ This document defines the planned tests. Actual test results will be recorded du
 | TC-02 | Message over 500 characters | Message accepted and overflows ticket card UI | Fail | AB#3614 |
 | TC-03 | Urgent phrase triage | Ticket created with URGENT priority | Pass | - |
 | TC-04 | Normal appointment message | Ticket created with NORMAL priority | Pass | - |
-| TC-05 | Ambiguous / low-confidence message (live run model: `<model-version>`) | Flagged with NEEDS HUMAN REVIEW | Pass | - |
+| TC-05 | Ambiguous / low-confidence message | Flagged with NEEDS HUMAN REVIEW | Pass | - |
 | TC-06 | Status buttons (In progress / Resolved) | Ticket status updated as expected | Pass | - |
 | TC-07 | Persistence after Refresh | Updated ticket status persisted after reload | Pass | - |
 | TC-08 | Mobile viewport responsiveness | Layout usable without overlap or clipping | Pass | - |
