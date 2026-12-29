@@ -10,4 +10,4 @@ MediDesk is a staff and internal-operator triage assistant that sorts and triage
 - Accuracy: **0.833** (30/36), Macro F1: **0.83**. The previous model scored 0.667 (24/36).
 - Weakest category: `prescription` (recall 0.67). Strongest: `symptoms` (recall 1.00). All others: recall 0.83.
 - Limitation: the QA messages and their error analysis were already known when the new training rows were written. No QA message was copied, but the score may be optimistic. Confirm it with a new, unseen QA set.
-- Every `symptoms` ticket is sent to human review, whatever the model confidence.
+- Every `symptoms` ticket and every `urgent` ticket is sent to human review, whatever the model confidence.

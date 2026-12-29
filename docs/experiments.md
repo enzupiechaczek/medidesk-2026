@@ -52,4 +52,4 @@ Cause: the 239 training rows did not cover enough everyday wording. Model settin
 - `ml/train.py` now sorts the file list, so every computer gets the same split and the same model.
 - The QA messages were known when the new rows were written, so the score may be optimistic. Confirm it with a new, unseen QA set.
 
-Safety side effect: the new model is more confident. Four of the 10 missed emergencies in section 5.4 of the risk register would have lost `needsReview = true`. createTicket now sends every `symptoms` ticket to human review, and all 10 are flagged again.
+Safety side effect: the new model is more confident. Four of the 10 missed emergencies in section 5.4 of the risk register would have lost `needsReview = true`. createTicket now sends every `symptoms` ticket and every `urgent` ticket to human review, and all 10 are flagged again.
