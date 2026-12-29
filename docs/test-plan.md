@@ -109,4 +109,4 @@ This document defines the planned tests. Actual test results will be recorded du
 - **Script:** `ml/run_qa_against_api.py`
 - **Result:** `24/36` (`67%`)
 - **Pass Criteria:** At least 80% on the QA test set
-- **Status:** Fail (Below 80% threshold — Bug raised for the AI team)
+- - **Status:** Fail (Below 80% threshold — Bug AB#3612 raised for the AI team)
