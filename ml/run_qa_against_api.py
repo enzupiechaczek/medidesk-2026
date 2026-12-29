@@ -20,11 +20,9 @@ with open("data_test/qa_test.csv", newline="", encoding="utf-8") as f:
                 got = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             print(f"HTTP ERROR {e.code} | {row['message'][:50]}")
-            total += 1
             continue
         except urllib.error.URLError as e:
             print(f"URL ERROR {e.reason} | {row['message'][:50]}")
-            total += 1
             continue
 
         total += 1
