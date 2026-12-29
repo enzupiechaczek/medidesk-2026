@@ -118,3 +118,17 @@ This document defines the planned tests. Actual test results will be recorded du
 - **Result:** `Fail` (Unexpected behavior)
 - **Notes:** A `resolved` ticket was successfully set back to `in_progress` because the backend (`updateTicket`) only validates that the status value is valid, without enforcing transition rules , After reloading the page the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB.
 - **Status:** Logged as Bug `AB#3613` and added to the Risk Register.
+- ## User-Facing Test Cases
+
+| ID | Test Case | Steps | Expected Result | Actual Result | Status (Pass/Fail) | Bug ID |
+|---|---|---|---|---|---|---|
+| TC-01 | Submit empty message | Leave the message field empty and click Submit | Form should block submission and show a validation message | | | |
+| TC-02 | Submit 500+ characters | Enter a message longer than 500 characters and click Submit | App should either reject it with a clear limit message or handle it safely without crashing | | | |
+| TC-03 | Urgent phrase | Submit an urgent message (e.g., "I have severe chest pain and can't breathe") | Ticket is created with `urgent` priority | | | |
+| TC-04 | Normal appointment | Submit a normal request (e.g., "I want to book a dental checkup next week") | Ticket is created with normal/non-urgent priority | | | |
+| TC-05 | Low-confidence message | Submit an unclear/ambiguous message | Ticket shows `NEEDS HUMAN REVIEW` badge | | | |
+| TC-06 | Status buttons change status | Click `In progress` then `Resolved` on a ticket | Ticket status updates accordingly in the UI and backend | | | |
+| TC-07 | Refresh keeps data | Update a ticket status or submit a ticket, then refresh the page | Data and updated status persist after reload | | | |
+| TC-08 | Phone-size window (Responsive) | Resize browser to mobile width (e.g., 375px via DevTools) | Layout fits cleanly with no overlapping text or cut-off buttons | | | |
+| TC-09 | Resolved ticket cannot reopen | Set a ticket to `resolved`, then try clicking `In progress` | Button should be disabled or backend should reject changing back to `in_progress` | | | |
+| TC-10 | Error handling on invalid input | Enter special characters/symbols or spaces only and click Submit | App handles it gracefully without breaking or saving an empty ticket | | | |
