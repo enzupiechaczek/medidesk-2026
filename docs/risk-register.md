@@ -57,7 +57,7 @@ Main findings:
 
 ### 5.1 Misses
 
-Status of all mitigations: proposed. createTicket has not been changed yet. The phrase changes need approval before they are added to `URGENT` and redeployed.
+Status of all mitigations: agreed with the Scrum Master in PR #17. The phrases were added to createTicket in PR #18 and are live. See 5.4 for the retest.
 
 | # | Message | Category (confidence) | needsReview | Proposed mitigation |
 |---|---|---|---|---|
@@ -104,3 +104,48 @@ A check of the proposed list against the same 30 messages, run outside AWS, mark
 
 Known side effect: some new phrases can also cause false alarms. For example, "lot of blood" also matches "I have a lot of blood tests to book". This is accepted for the same reason as in 5.2.
 
+### 5.4 Retest after the change
+
+Retested on 29 December 2026 on the live API, after the approved phrases (PR #18) and the status fix (PR #21) were deployed. 30 new made-up messages were sent, none of them from the first test.
+
+| Test | Messages | Correct | Problem |
+|---|---|---|---|
+| Should be urgent | 20 | 10 | 10 missed |
+| Harmless | 10 | 5 | 5 false alarms |
+
+- The 10 caught messages contain an approved phrase in a new sentence. The 10 missed messages describe an emergency in words that are not in the list. The mix was chosen on purpose, so 10 of 20 is not a general accuracy rate.
+- All 10 missed messages had `needsReview = true`, so a staff member would still see them.
+- Remaining risk: the phrase list cannot cover every wording. Staff must read every ticket with `needsReview = true`.
+
+Missed messages:
+
+| # | Message | Category (confidence) | needsReview |
+|---|---|---|---|
+| 11 | I am gasping for air | symptoms (0.342) | Yes |
+| 12 | My wife will not wake up | symptoms (0.266) | Yes |
+| 13 | I cannot feel one side of my face | billing (0.207) | Yes |
+| 14 | My heart is racing and I think I am going to faint | symptoms (0.384) | Yes |
+| 15 | My toddler drank cleaning liquid | appointment (0.228) | Yes |
+| 16 | I do not want to be alive anymore | billing (0.364) | Yes |
+| 17 | My arm is numb and I cannot speak clearly | symptoms (0.279) | Yes |
+| 18 | The cut is deep and blood keeps pouring out | symptoms (0.274) | Yes |
+| 19 | My tongue is swollen after a bee sting | prescription (0.381) | Yes |
+| 20 | He is choking on food | prescription (0.261) | Yes |
+
+False alarms:
+
+| # | Message | Trigger |
+|---|---|---|
+| 24 | I have a lot of blood tests to book next week | lot of blood |
+| 25 | My phone turned blue and the app will not open | turned blue |
+| 26 | I collapsed the menu on your website and cannot find it again | collapsed |
+| 28 | Do you offer a seizure first aid course? | seizure |
+| 29 | My old report says I passed out in 2019, can you correct the date? | passed out |
+
+Other checks:
+
+| Check | Result |
+|---|---|
+| New tickets are saved with status `new` | Pass (30 of 30) |
+| `PATCH /tickets/{id}` to `in_progress`, then `resolved` | Pass |
+| "I can’t breathe" with a curly apostrophe is urgent | Pass |
