@@ -100,3 +100,13 @@ Failed tests must be reported in Azure DevOps and assigned to the responsible te
 Testing is complete when all required pass criteria are met, test evidence is documented and identified defects are reviewed.
 
 This document defines the planned tests. Actual test results will be recorded during execution.
+
+## 10. Live API QA Accuracy Results (Task 3588 - D4-T7)
+
+- **Date:** 2026-12-29
+- **API URL:** `https://7r0rx0yn39.execute-api.us-east-1.amazonaws.com/FistStage`
+- **Dataset:** `data_test/qa_test.csv` (36 test cases)
+- **Script:** `ml/run_qa_against_api.py`
+- **Result:** `24/36` (`67%`)
+- **Pass Criteria:** At least 80% on the QA test set
+- **Status:** Fail (Below 80% threshold — Bug raised for the AI team)
