@@ -12,6 +12,8 @@
 ---
 
 ## Summary
+
+**Verdict:** API meets the 80% accuracy threshold (83%); two UI bugs remain open (AB#3613, AB#3614).
 - **Live API accuracy: 30/36 = 83%** — above the 80% threshold ✅
 - Offline predictor parity **verified** (see §5) — deployed Lambda matches `triage.py`.
 - 6 misclassifications logged as bugs (§2).
@@ -64,7 +66,7 @@ python ml/run_qa_against_api.py https://7r0rx0yn39.execute-api.us-east-1.amazona
 
 ## 2. Bugs logged (failing cases)
 
-Each failure below is filed as a Bug in Azure Boards (AB# to be filled on creation).
+Each failure below is filed as a Bug in Azure Boards (AB#3615–AB#3620, confirmed created).
 
 | Bug | AB# | Message | Expected | Got | Conf |
 |-----|-----|---------|----------|-----|------|
@@ -97,20 +99,34 @@ All six bugs above have confidence < 0.5, so each is already flagged.
 
 ## 4. Browser UI tests (TC-01–TC-10) — see PR #35
 
-The 10 browser UI test cases were executed live by Layan in **PR #35** (TC-01 … TC-10).
-To avoid a second, duplicate run, this report defers to those results rather than repeating
-them. Link: PR #35 in this repository.
+The 10 browser UI test cases were executed live by Layan in **[PR #35](https://github.com/enzupiechaczek/medidesk-2026/pull/35)** (TC-01 … TC-10).
+To avoid a second, duplicate run, this report defers to those results rather than repeating them.
+
+**Open UI bugs from that run:** TC-02 failed (**AB#3614** — messages over 500 characters overflow the ticket card UI) and TC-09 failed (**AB#3613** — a resolved ticket can be set back to in_progress). So the UI is not fully clean; two UI bugs remain open.
 
 ## 5. Offline-predictor parity — evidence
 
 Claim: the deployed Lambda (which runs `triage.py` + `model.json`) returns the same answers
 as the model. Evidence — the same 36 messages were scored **offline** with `triage.predict`:
+Reproduce from the repo root:
+```bash
+python - <<'EOF'
+import csv, importlib.util
+spec = importlib.util.spec_from_file_location("triage", "backend/createTicket/triage.py")
+t = importlib.util.module_from_spec(spec); spec.loader.exec_module(t)
+ok = tot = 0
+for r in csv.DictReader(open("data_test/qa_test.csv", encoding="utf-8-sig")):
+    cat, _ = t.predict(r["message"]); tot += 1; ok += (cat == r["category"])
+print(f"offline {ok}/{tot} = {ok/tot:.0%}")
+EOF
 ```
-Offline triage.predict over qa_test.csv: 30/36 = 83%
-Identical to the live API run above: same accuracy, same 6 failing messages,
-same confidence values (e.g. 0.291, 0.351, 0.358, 0.364, 0.401, 0.434).
+Output:
 ```
-This confirms the deployed function and the offline model agree.
+offline 30/36 = 83%
+```
+Identical to the live API run above: same accuracy, same 6 failing messages, same
+confidence values (0.291, 0.351, 0.358, 0.364, 0.401, 0.434). This confirms the
+deployed function and the offline model agree.
 
 ## 6. Caveat — accuracy may be optimistic
 
@@ -119,5 +135,5 @@ The `qa_test.csv` messages were **known when the newer training rows were writte
 so 83% could be optimistic. A truly held-out test set would give a more honest estimate.
 
 ---
-**Checkpoint:** API + endpoint checks complete with live evidence; 6 bugs to file in Boards;
+**Checkpoint:** API + endpoint checks complete with live evidence; 6 bugs filed in Boards (AB#3615–3620);
 browser UI covered by PR #35; parity shown; optimism caveat recorded.
