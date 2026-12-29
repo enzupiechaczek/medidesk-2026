@@ -110,3 +110,11 @@ This document defines the planned tests. Actual test results will be recorded du
 - **Result:** `24/36` (`67%`)
 - **Pass Criteria:** At least 80% on the QA test set
 - - **Status:** Fail (Below 80% threshold — Bug AB#3612 raised for the AI team)
+
+
+## 11. Functional Defects
+
+- **Check:** Verify that a `resolved` ticket cannot be changed back to `in_progress`.
+- **Result:** `Fail` (Unexpected behavior)
+- **Notes:** A `resolved` ticket was successfully set back to `in_progress` because the backend (`updateTicket`) only validates that the status value is valid, without enforcing transition rules , After reloading the page the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB.
+- **Status:** Logged as Bug `AB#3613` and added to the Risk Register.

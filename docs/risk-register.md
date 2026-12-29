@@ -149,3 +149,12 @@ Other checks:
 | New tickets are saved with status `new` | Pass (30 of 30) |
 | `PATCH /tickets/{id}` to `in_progress`, then `resolved` | Pass |
 | "I can’t breathe" with a curly apostrophe is urgent | Pass |
+
+# Functional Defects
+
+| Risk | Description | Impact | Mitigation | Bug ID  |
+|---|---|---|---|---|
+|Resolved ticket reopening|The backend only checks that a status is valid, without enforcing transition rules, so a resolved ticket can reopen (e.g., move back to in_progress) —After reloading the page, the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB. |Resolved tickets can be reopened unintentionally or affecting ticket tracking|Either block status transitions out of resolved in the backend or explicitly document and accept reopening as intended behavior|3613|
+
+
+
