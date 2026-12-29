@@ -132,7 +132,7 @@ This document defines the planned tests. Actual test results will be recorded du
 | TC-02 | Message over 500 characters | Message accepted and overflows ticket card UI | Fail | AB#3614 |
 | TC-03 | Urgent phrase triage | Ticket created with URGENT priority | Pass | - |
 | TC-04 | Normal appointment message | Ticket created with NORMAL priority | Pass | - |
-| TC-05 | Ambiguous / low-confidence message | Flagged with NEEDS HUMAN REVIEW | Pass | - |
+| TC-05 | Ambiguous / low-confidence message (live run model: model retrained in PR 30 (merge 5ffd8de), live since release PR 33 on 29 Dec 2026) | Flagged with NEEDS HUMAN REVIEW | Pass | - |
 | TC-06 | Status buttons (In progress / Resolved) | Ticket status updated as expected | Pass | - |
 | TC-07 | Persistence after Refresh | Updated ticket status persisted after reload | Pass | - |
 | TC-08 | Mobile viewport responsiveness | Layout usable without overlap or clipping | Pass | - |
