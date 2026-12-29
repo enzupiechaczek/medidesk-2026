@@ -31,4 +31,4 @@ jobs:
           done
 
       - name: Deploy frontend
-        run: aws s3 sync frontend/ s3://${{ vars.S3_BUCKET }}/ --exclude "README.md"
+        run: aws s3 sync frontend/ s3://${{ vars.S3_BUCKET }}/ --exclude "README.md" --delete
