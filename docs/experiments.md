@@ -36,3 +36,20 @@ Labels: ['appointment', 'billing', 'general', 'lab_results', 'prescription', 'sy
 10. Row 24 (`appointment` -> `general`): "Is there a cancellation list for earlier visits?" — rare phrasing ("cancellation list").
 11. Row 32 (`lab_results` -> `billing`): "I received a bill but my main question is whether the biopsy report is back." — multi-intent: "bill" triggered billing.
 12. Row 33 (`billing` -> `appointment`): "Need an itemised receipt for the appointment yesterday." — multi-intent: "appointment" overrode receipt.
+
+## AB#3612: Raise QA accuracy above 80%
+
+Cause: the 239 training rows did not cover enough everyday wording. Model settings stayed the same.
+
+| Training data | Rows | QA correct (seed 42) | QA correct over 20 split seeds (min / mean / max) |
+| --- | ---: | ---: | --- |
+| Before | 239 | 24/36 | 23 / 25.1 / 27 |
+| + `lab_results_extra.csv` (from D3-T4) | 254 | 24/36 | 24 / 26.7 / 30 |
+| + `handwritten_extra.csv` | 378 | 28/36 | 25 / 27.8 / 29 |
+| + both (final) | 393 | 30/36 | 28 / 30.2 / 32 |
+
+- Final result: accuracy 0.833, macro F1 0.83. `ml/parity_check.py`: 10 of 10 messages match.
+- `ml/train.py` now sorts the file list, so every computer gets the same split and the same model.
+- The QA messages were known when the new rows were written, so the score may be optimistic. Confirm it with a new, unseen QA set.
+
+Safety side effect: the new model is more confident. Four of the 10 missed emergencies in section 5.4 of the risk register would have lost `needsReview = true`. createTicket now sends every `symptoms` ticket to human review, and all 10 are flagged again.

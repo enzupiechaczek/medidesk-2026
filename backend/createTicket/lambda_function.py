@@ -36,7 +36,8 @@ def lambda_handler(event, context):
         "message": message,
         "category": category,
         "confidence": Decimal(str(round(confidence, 3))),
-        "needsReview": confidence < REVIEW_BELOW,
+        # Symptoms always get a human check: the phrase list cannot cover every emergency
+        "needsReview": confidence < REVIEW_BELOW or category == "symptoms",
         "priority": priority,
         "status": "new",
         "createdAt": datetime.datetime.utcnow().isoformat(),
