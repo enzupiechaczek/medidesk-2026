@@ -150,6 +150,27 @@ Other checks:
 | `PATCH /tickets/{id}` to `in_progress`, then `resolved` | Pass |
 | "I can’t breathe" with a curly apostrophe is urgent | Pass |
 
+### 5.5 New model and always-review rule (AB#3612)
+
+PR #30 went live on 29 December 2026. It retrained the model and changed when createTicket sets `needsReview = true`. A ticket is now flagged when any of these is true:
+
+- the model confidence is below 0.5
+- the category is `symptoms`
+- the priority is `urgent`
+
+The confidence values in 5.1 and 5.4 come from the previous model. The phrase list did not change, so the missed messages and false alarms in 5.4 still apply.
+
+| Check | Where | Result |
+|---|---|---|
+| QA set, correct category (`ml/run_qa_against_api.py`) | Live API | 30 of 36 (83%), was 24 of 36 (67%) |
+| Wrongly sorted QA messages that were flagged for review | Live API | 6 of 6 |
+| QA messages marked `symptoms` or `urgent` that were flagged for review | Live API | 7 of 7 |
+| The 10 missed emergencies in 5.4 are still flagged for review | Offline, same code and model | 10 of 10 |
+| Messages containing an urgent phrase that were flagged for review | Offline, same code and model | 128 of 128 |
+
+- Remaining risk: an emergency in unlisted words that the model puts in another category with confidence of 0.5 or more is still saved as normal with no review flag.
+- The QA messages were known when the new training rows were written, so 83% may be optimistic. Confirm it with a new, unseen QA set.
+
 # Functional Defects
 
 | Risk | Description | Impact | Mitigation | Bug ID  |
