@@ -4,13 +4,12 @@
 **Tested by:** Abdulsalam Alhashmi  
 **Team:** QA and Governance  
 **Dates:** 29-30 December 2026  
-**Deployed version:** `main`, commit `52d1d6a` (PR #33)  
+**Deployed version:** `main`, commit `52d1d6a` (PR #33). `main` is now at `922ec3b` (PR #37). That change is docs only, so the tested code is the same.  
 **Live API:** `https://7r0rx0yn39.execute-api.us-east-1.amazonaws.com/FistStage`  
-**Website:** `http://medibesk-bucket.s3-website-us-east-1.amazonaws.com`  
+**Website:** `http://medibesk-bucket.s3-website-us-east-1.amazonaws.com` (`medibesk-bucket` is the real bucket name)  
 **Data:** synthetic messages only
 
-This is a second, separate test run. The first run is in
-[release-report.md](release-report.md) by Malek Shammout.
+[release-report.md](release-report.md) is the release sign-off. This file is a second, separate test run that supports it. It adds the Postman run and a new browser test run.
 
 ## 1. Summary
 
@@ -43,7 +42,12 @@ The 6 messages with a wrong category:
 | Is there a cancellation list for earlier visits? | appointment | general | 0.401 | AB#3619 |
 | Why does my balance still show unpaid after I paid | billing | lab_results | 0.358 | AB#3620 |
 
-All 6 have a confidence below 0.5, so they go to human review.
+All 6 have a confidence below 0.5, so they go to human review. A ticket is always flagged when the
+category is `symptoms`, the priority is `urgent`, or the confidence is below 0.5. See
+[section 5.5 of the risk register](risk-register.md#55-new-model-and-always-review-rule-ab3612).
+
+The 83% may be optimistic, because the QA messages were known when the new training rows were
+written.
 
 ## 3. Postman collection
 
@@ -59,8 +63,13 @@ tests, so I compared the status codes by hand.
 
 ## 4. Browser test cases
 
-I ran the 10 test cases from PR #35 on the live website (Safari on Mac, and an iPhone
-for TC-08).
+I ran the 10 test cases from the first version of PR #35 (commit `0f2d22a`) on the live website
+(Safari on Mac, and an iPhone for TC-08).
+
+TC-10 is different from the current PR #35. In the first version, TC-10 was "Error handling on
+invalid input" (special characters or spaces only). It was later changed to "End-to-end flow check".
+My TC-06 and TC-07 cover that flow with one ticket: it was submitted, shown in the list, changed to
+in progress and resolved, and was still resolved after a page refresh.
 
 | Test | Expected | Actual | Pass/Fail |
 |------|----------|--------|-----------|
