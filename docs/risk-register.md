@@ -176,6 +176,7 @@ The confidence values in 5.1 and 5.4 come from the previous model. The phrase li
 | Risk | Description | Impact | Mitigation | Bug ID  |
 |---|---|---|---|---|
 |Resolved ticket reopening|The backend only checks that a status is valid, without enforcing transition rules, so a resolved ticket can reopen (e.g., move back to in_progress) —After reloading the page, the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB. |Resolved tickets can be reopened unintentionally or affecting ticket tracking|Either block status transitions out of resolved in the backend or explicitly document and accept reopening as intended behavior|3613|
+|Long word overflows the ticket card|The message box cuts text at 500 characters, but a long word without spaces does not wrap. It goes outside the ticket card and makes the page scroll sideways, on desktop and on phones.|The ticket list is harder to read and use|Wrap long words inside the ticket card with CSS (`overflow-wrap`) in `frontend/index.html`|3614|
 
 
 
