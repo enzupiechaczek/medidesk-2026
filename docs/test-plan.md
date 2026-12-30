@@ -119,9 +119,9 @@ This document defines the planned tests. Actual test results will be recorded du
 - **Notes:** A `resolved` ticket was successfully set back to `in_progress` because the backend (`updateTicket`) only validates that the status value is valid, without enforcing transition rules. After reloading the page the status remained `in_progress` and it is also persisted as `in_progress` in DynamoDB.
 - **Status:** Logged as Bug `AB#3613` and added to the Risk Register.
 
-- **Check:** Verify that messages over 500 characters do not overflow the ticket card UI.
+- **Check:** Verify that long messages stay inside the ticket card.
 - **Result:** `Fail` (Unexpected behavior)
-- **Notes:** Submitting a message over 500 characters was accepted and overflowed the ticket card layout in the live UI.
+- **Notes:** The message box cuts the text at 500 characters, so a longer message cannot be submitted from the page. Long text with spaces wraps correctly, but a long word without spaces goes outside the ticket card and makes the page scroll sideways. Re-checked on the live site on 30 December 2026.
 - **Status:** Logged as Bug `AB#3614` and added to the Risk Register.
 
 ## User-Facing Test Cases
@@ -129,7 +129,7 @@ This document defines the planned tests. Actual test results will be recorded du
 | ID | Test Case | Actual Result | Status | Bug ID |
 |---|---|---|---|---|
 | TC-01 | Empty message submission | Rejected / prevented empty ticket creation | Pass | - |
-| TC-02 | Message over 500 characters | Message accepted and overflows ticket card UI | Fail | AB#3614 |
+| TC-02 | Message over 500 characters | Text is cut at 500 characters, but a long word without spaces goes outside the ticket card | Fail | AB#3614 |
 | TC-03 | Urgent phrase triage | Ticket created with URGENT priority | Pass | - |
 | TC-04 | Normal appointment message | Ticket created with NORMAL priority | Pass | - |
 | TC-05 | Ambiguous / low-confidence message (live run model: model retrained in PR 30 (merge 5ffd8de), live since release PR 33 on 29 Dec 2026) | Flagged with NEEDS HUMAN REVIEW | Pass | - |
