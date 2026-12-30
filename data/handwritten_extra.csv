@@ -1,0 +1,140 @@
+message,category
+Could I get in to see someone today?,appointment
+Do you have anything earlier than the 20th?,appointment
+Please put me on the waiting list if a slot opens up,appointment
+I would like to arrange a check-up for my daughter,appointment
+Can I come in later than planned on Thursday?,appointment
+"I missed my visit this morning, can I rebook?",appointment
+What time am I booked in for tomorrow?,appointment
+Can I swap my morning slot for one in the evening?,appointment
+Please set up a consultation with the heart specialist,appointment
+Is the nurse free for a flu jab this week?,appointment
+"I can't make it on Tuesday, please find me another day",appointment
+Can you squeeze me in before the weekend?,appointment
+How soon can the doctor see my father?,appointment
+I need to schedule a follow-up after my surgery,appointment
+Did my booking for Wednesday go through?,appointment
+Can we change the date of my physiotherapy session?,appointment
+"I want to see the same doctor as last time, when is she free?",appointment
+Can I have a video visit instead of coming in on Monday?,appointment
+Please postpone my dentist visit by two weeks,appointment
+Which days next week are still open for a consultation?,appointment
+"I'd like to talk to a doctor about my knee, when can I come?",appointment
+Could my husband and I be seen on the same day?,appointment
+Do I have a visit planned for this month?,appointment
+"I am running late, can you hold my slot?",appointment
+Is it possible to be seen after 5pm?,appointment
+"I only have two pills left, can I get more?",prescription
+Can the doctor approve more of my heart medicine?,prescription
+"My medicine is out of stock at the chemist, what now?",prescription
+Could you send the script to a different chemist?,prescription
+I ran out of insulin and need a new supply,prescription
+Can I take ibuprofen together with my blood pressure tablets?,prescription
+What dose of paracetamol should I give a five year old?,prescription
+"I forgot to take my tablet this morning, should I take two tonight?",prescription
+The label on my medicine bottle is hard to read,prescription
+Can I stop taking the antibiotics now that I feel better?,prescription
+Please renew my eczema cream,prescription
+Is there a cheaper version of this medicine?,prescription
+My eye drops are finished,prescription
+Can I drink alcohol while on this medication?,prescription
+"The pharmacist gave me a different brand, is that fine?",prescription
+How long should I keep using the ointment?,prescription
+Can I get three months of my tablets at once?,prescription
+Can this medicine make me sleepy?,prescription
+Has the doctor signed my repeat request yet?,prescription
+I am travelling and need extra medication to take with me,prescription
+"The capsules are too big to swallow, is there a syrup?",prescription
+"My inhaler refill was not approved, why?",prescription
+Could the dosage of my thyroid pills be changed?,prescription
+Can I crush these tablets and mix them with food?,prescription
+I left my medicine on the bus and need a replacement,prescription
+Did my test come back yet?,lab_results
+Has the doctor looked at my ultrasound?,lab_results
+What does a low platelet count on my test mean?,lab_results
+I am still waiting to hear about my x-ray,lab_results
+Is my MRI back?,lab_results
+Can you tell me if my stool test was normal?,lab_results
+"My mammogram was ten days ago, is there any news?",lab_results
+Please explain the numbers on my kidney function test,lab_results
+When will my biopsy be back?,lab_results
+Who can go through my test report with me?,lab_results
+"The hospital did a CT, did you get the report?",lab_results
+"My sugar test says borderline, what does that mean?",lab_results
+I cannot find my latest tests online,lab_results
+Was anything abnormal found in my bloods?,lab_results
+How long do throat swab results take?,lab_results
+Can I pay in instalments?,billing
+I think I paid too much last time,billing
+Please send a receipt for Monday's visit,billing
+What does the consultation cost without insurance?,billing
+My insurance company needs an itemised bill,billing
+Why do I have an outstanding balance?,billing
+The amount taken from my card is wrong,billing
+How do I get my money back for the visit you cancelled?,billing
+Is the vaccination covered by my health plan?,billing
+I was billed for a test I never had,billing
+Can you correct the name on my invoice?,billing
+"My payment did not go through, can I try again?",billing
+When is my payment due?,billing
+Is there a charge for missing a visit?,billing
+Please give me a price list for dental work,billing
+I need proof of payment for my employer,billing
+Can I get a discount for paying cash?,billing
+"My claim was only partly paid, who pays the rest?",billing
+You charged my old card,billing
+What is the co-pay for a specialist?,billing
+I got a reminder for a bill I already settled,billing
+How much will the blood test cost me?,billing
+Can the bill be sent to my father instead?,billing
+Do you charge for a doctor's letter?,billing
+I need last year's payments for my tax return,billing
+My ankle is swollen after a fall,symptoms
+I keep vomiting and cannot keep food down,symptoms
+My ear hurts and I can't hear well,symptoms
+I have been very anxious and cannot sleep,symptoms
+There is a lump on my neck,symptoms
+My daughter has spots all over her back,symptoms
+I feel sick every morning,symptoms
+My stomach is cramping badly,symptoms
+I twisted my knee and it is painful to walk,symptoms
+My nose has been blocked for a week,symptoms
+My hands go numb at night,symptoms
+I have a migraine that will not go away,symptoms
+My heart beats fast when I rest,symptoms
+The cut on my foot looks infected,symptoms
+I have been losing weight without trying,symptoms
+My son has diarrhoea since last night,symptoms
+I am short of breath when I climb stairs,symptoms
+My eyes are itchy and red,symptoms
+I get cramps in my legs,symptoms
+My lower back aches when I sit,symptoms
+I have felt low and tearful for weeks,symptoms
+My toddler is hot and will not eat,symptoms
+I burned my hand on the stove,symptoms
+My skin is peeling and sore,symptoms
+I have a bad taste in my mouth and my gums hurt,symptoms
+What is the phone number of the clinic?,general
+Who do I speak to about a complaint?,general
+Can I bring my children along?,general
+Is there a lift to the second floor?,general
+Do you have wifi for patients?,general
+Which bus stops near the clinic?,general
+Are you closed over the new year?,general
+Can someone translate for my mother?,general
+Do you treat children as well as adults?,general
+Do I need to bring my ID card?,general
+Are dogs allowed inside?,general
+Do you run classes for new parents?,general
+How can I give feedback about the staff?,general
+Is there somewhere to get a coffee while I wait?,general
+Do I have to wear a mask in the building?,general
+Can I switch to another doctor at your practice?,general
+What languages do your staff speak?,general
+How do I transfer my file from another clinic?,general
+Is there a toilet for disabled visitors?,general
+Can I volunteer at the clinic?,general
+Do you offer home visits?,general
+What services do you have for older people?,general
+How do I reset my password for the patient website?,general
+Is the front desk staffed at lunchtime?,general

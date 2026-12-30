@@ -6,7 +6,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import classification_report, confusion_matrix
 import joblib
-files = glob.glob("data/*.csv")
+files = sorted(glob.glob("data/*.csv"))
 df = pd.concat([pd.read_csv(f) for f in files]).dropna().drop_duplicates()
 print("Rows:", len(df), "from", files)
 X_train, X_test, y_train, y_test = train_test_split(
