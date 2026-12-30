@@ -1,30 +1,97 @@
-<mxfile host="app.diagrams.net" modified="2026-12-30T00:00:00.000Z" agent="MediDesk" version="24.0.0">
-  <diagram id="medidesk-arch" name="MediDesk Architecture">
-    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="user" value="Patient / Staff&#10;(browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="340" width="130" height="60" as="geometry" /></mxCell>
-        <mxCell id="s3" value="S3&#10;(static frontend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="260" y="240" width="140" height="60" as="geometry" /></mxCell>
-        <mxCell id="agw" value="API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="260" y="420" width="140" height="60" as="geometry" /></mxCell>
-        <mxCell id="l1" value="Lambda&#10;createTicket&#10;(classify + store)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="490" y="340" width="150" height="60" as="geometry" /></mxCell>
-        <mxCell id="l2" value="Lambda&#10;getTickets&#10;(list)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="490" y="430" width="150" height="60" as="geometry" /></mxCell>
-        <mxCell id="l3" value="Lambda&#10;updateTicket&#10;(status)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="490" y="520" width="150" height="60" as="geometry" /></mxCell>
-        <mxCell id="ddb" value="DynamoDB&#10;MediDeskTable" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="740" y="420" width="130" height="80" as="geometry" /></mxCell>
-        <mxCell id="cw" value="CloudWatch&#10;(logs + Errors/5xx)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="740" y="560" width="150" height="60" as="geometry" /></mxCell>
-        <mxCell id="gh" value="GitHub Actions&#10;(OIDC, on push to main)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="470" y="80" width="190" height="60" as="geometry" /></mxCell>
-        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="user" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="user" target="agw"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e3" value="POST /tickets" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" edge="1" parent="1" source="agw" target="l1"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e4" value="GET /tickets" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" edge="1" parent="1" source="agw" target="l2"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e5" value="PATCH /tickets/{id}" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" edge="1" parent="1" source="agw" target="l3"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="l1" target="ddb"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="l2" target="ddb"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="l3" target="ddb"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e9" value="logs/metrics" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;" edge="1" parent="1" source="l2" target="cw"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e10" value="deploy 3 Lambdas" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" edge="1" parent="1" source="gh" target="l1"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e11" value="s3 sync frontend" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" edge="1" parent="1" source="gh" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+<mxfile host="65bd71144e">
+    <diagram id="medidesk-arch" name="MediDesk Architecture">
+        <mxGraphModel dx="1106" dy="588" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Patient / Staff&#xa;(browser)" vertex="1">
+                    <mxGeometry height="60" width="130" x="40" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="S3&#xa;(static frontend)" vertex="1">
+                    <mxGeometry height="60" width="140" x="260" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="agw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="API Gateway" vertex="1">
+                    <mxGeometry height="60" width="140" x="260" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Lambda&#xa;createTicket&#xa;(classify + store)" vertex="1">
+                    <mxGeometry height="60" width="150" x="490" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="l2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Lambda&#xa;getTickets&#xa;(list)" vertex="1">
+                    <mxGeometry height="60" width="150" x="490" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="l3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Lambda&#xa;updateTicket&#xa;(status)" vertex="1">
+                    <mxGeometry height="60" width="150" x="490" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="ddb" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="DynamoDB&#xa;MediDeskTable" vertex="1">
+                    <mxGeometry height="80" width="130" x="740" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="cw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="CloudWatch&#xa;(logs + Errors/5xx)" vertex="1">
+                    <mxGeometry height="60" width="150" x="740" y="560" as="geometry"/>
+                </mxCell>
+                <mxCell id="gh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="GitHub Actions&#xa;(OIDC, on push to main)" vertex="1">
+                    <mxGeometry height="60" width="190" x="470" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="s3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="agw">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="agw" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="l1" value="POST /tickets">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="agw" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="l2" value="GET /tickets">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="agw" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="l3" value="PATCH /tickets/{id}">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="l1" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="ddb">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="l2" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="ddb">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="l3" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="ddb">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="l2" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cw" value="logs/metrics">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="715" y="478"/>
+                            <mxPoint x="715" y="590"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="l1" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cw" value="logs/metrics">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="715" y="388"/>
+                            <mxPoint x="715" y="590"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e13" edge="1" parent="1" source="l3" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cw" value="logs/metrics">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="715" y="568"/>
+                            <mxPoint x="715" y="590"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="gh" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="l1" value="deploy 3 Lambdas">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14" edge="1" parent="1" source="gh" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="l2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14b" edge="1" parent="1" source="gh" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="l3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="gh" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="s3" value="s3 sync frontend">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>
